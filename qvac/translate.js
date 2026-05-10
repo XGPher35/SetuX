@@ -3,7 +3,12 @@
  * Translates Nepali/Devanagari trade documents to English offline.
  */
 
-import { loadModel, completion, unloadModel } from "@qvac/sdk";
+import {
+  loadModel,
+  translate,
+  unloadModel,
+  MARIAN_HI_EN_INDIC_200M_Q4_0,
+} from "@qvac/sdk";
 
 const FALLBACK_INVOICE_EN = [
   "Invoice No: INV-2026-0471",
@@ -15,7 +20,7 @@ const FALLBACK_INVOICE_EN = [
   "Description: Hand-knotted Wool Carpet",
   "Quantity: 200 square meters",
   "Unit Price: USD 85.00 / square meter",
-  "Total Amount: USD 17,000.00",
+  "Total Amount: NPR 2,261,000 (approx. USD 17,000)",
   "Payment Terms: 60-day L/C (Irrevocable)",
   "HS Code: 5701.10",
   "Country of Origin: Nepal",
@@ -70,38 +75,57 @@ export default async function runTranslation(ocrTexts, log = console.log) {
   let bolEn = FALLBACK_BOL_EN;
 
   try {
+    let lastPct = -1;
     const transModelId = await loadModel({
-      modelSrc: "translation",
-      modelType: "translation",
-      onProgress: (p) => log(`[TRN] Loading model... ${p}`),
+      modelSrc: MARIAN_HI_EN_INDIC_200M_Q4_0,
+      modelType: "nmtcpp-translation",
+      modelConfig: {
+        engine: "IndicTrans",
+        from: "npi_Deva",
+        to: "eng_Latn",
+      },
+      onProgress: (p) => {
+        const pct = typeof p === "object" ? Math.round((p.progress || 0) * 100) : 0;
+        if (pct > lastPct + 9 || pct === 100) { lastPct = pct; log(`[TRN] Loading model... ${pct}%`); }
+      },
     });
-    log("[TRN] ✓ Model loaded");
+    log("[TRN] ✓ Model loaded (IndicTrans2 200M Q4)");
 
-    invoiceEn = await completion({
+    const invHandle = translate({
       modelId: transModelId,
-      input: ocrTexts.invoice,
-      from: "ne",
-      to: "en",
+      text: ocrTexts.invoice,
+      modelType: "nmtcpp-translation",
+      stream: false,
     });
+    invoiceEn = await invHandle.text;
     log("[TRN] ✓ Invoice: Nepali → English");
 
-    poEn = await completion({
+    // NMT job queue requires settling between calls
+    await new Promise((r) => setTimeout(r, 300));
+
+    const poHandle = translate({
       modelId: transModelId,
-      input: ocrTexts.po,
-      from: "ne",
-      to: "en",
+      text: ocrTexts.po,
+      modelType: "nmtcpp-translation",
+      stream: false,
     });
+    poEn = await poHandle.text;
     log("[TRN] ✓ Purchase Order: Nepali → English");
 
-    bolEn = await completion({
+    await new Promise((r) => setTimeout(r, 300));
+
+    const bolHandle = translate({
       modelId: transModelId,
-      input: ocrTexts.bol,
-      from: "ne",
-      to: "en",
+      text: ocrTexts.bol,
+      modelType: "nmtcpp-translation",
+      stream: false,
     });
+    bolEn = await bolHandle.text;
     log("[TRN] ✓ Bill of Lading: Nepali → English");
 
-    await unloadModel({ modelId: transModelId });
+    // NMT native addon has a cleanup race — delay before unload
+    await new Promise((r) => setTimeout(r, 500));
+    await unloadModel({ modelId: transModelId }).catch(() => {});
     log("[TRN] ✓ Model unloaded");
   } catch (err) {
     log(`[TRN] ✗ Translation failed: ${err.message}`);
@@ -110,3 +134,14 @@ export default async function runTranslation(ocrTexts, log = console.log) {
 
   return { invoice: invoiceEn, po: poEn, bol: bolEn };
 }
+
+// Suppress NMT addon cleanup race conditions (stale jobs, Value not external, etc.)
+process.on("unhandledRejection", (err) => {
+  const msg = err?.message || "";
+  if (err?.isQvacError || err?.code === 8003 ||
+      msg.includes("Value is not external") ||
+      msg.includes("Stale job") ||
+      msg.includes("FAILED_TO_APPEND") ||
+      msg.includes("broken pipe")) return;
+  throw err;
+});

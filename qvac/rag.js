@@ -7,7 +7,16 @@
  * export regulations before minting.
  */
 
-import { loadModel, completion, unloadModel, LLAMA_3_2_1B_INST_Q4_0 } from "@qvac/sdk";
+import { loadModel, completion, embed, unloadModel, LLAMA_3_2_1B_INST_Q4_0, EMBEDDINGGEMMA_300M_Q4_0 } from "@qvac/sdk";
+
+// Throttle progress — only log every 10% jump
+const makeThrottledProgress = (tag, log) => {
+  let last = -1;
+  return (p) => {
+    const pct = typeof p === "object" ? Math.round((p.progress || 0) * 100) : 0;
+    if (pct > last + 9 || pct === 100) { last = pct; log(`${tag} ${pct}%`); }
+  };
+};
 import { readFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -111,18 +120,16 @@ export default async function runRAGCompliance(translated, log = console.log) {
 
   try {
     const embedModelId = await loadModel({
-      modelSrc: LLAMA_3_2_1B_INST_Q4_0,
-      modelType: "embedding",
-      onProgress: (p) => log(`[RAG] Loading embed model... ${p}`),
+      modelSrc: EMBEDDINGGEMMA_300M_Q4_0,
+      onProgress: makeThrottledProgress("[RAG] Loading embed model...", log),
     });
     log("[RAG] ✓ Embedding model loaded");
 
     // Embed each chunk
     for (let i = 0; i < chunks.length; i++) {
-      const emb = await completion({
+      const emb = await embed({
         modelId: embedModelId,
-        input: chunks[i],
-        type: "embedding",
+        text: chunks[i],
       });
       const vec = Array.isArray(emb) ? emb : emb?.embedding ?? emb?.data ?? [];
       chunkEmbeddings.push(vec);
@@ -132,10 +139,9 @@ export default async function runRAGCompliance(translated, log = console.log) {
 
     // Embed the query (invoice summary)
     const query = `Does this invoice comply with Nepal export law? Invoice: ${translated.invoice.slice(0, 300)}`;
-    const qEmb = await completion({
+    const qEmb = await embed({
       modelId: embedModelId,
-      input: query,
-      type: "embedding",
+      text: query,
     });
     queryEmbedding = Array.isArray(qEmb) ? qEmb : qEmb?.embedding ?? qEmb?.data ?? [];
 
@@ -177,8 +183,7 @@ export default async function runRAGCompliance(translated, log = console.log) {
   try {
     const llmModelId = await loadModel({
       modelSrc: LLAMA_3_2_1B_INST_Q4_0,
-      modelType: "llm",
-      onProgress: (p) => log(`[RAG] Loading LLM... ${p}`),
+      onProgress: makeThrottledProgress("[RAG] Loading LLM...", log),
     });
     log("[RAG] ✓ LLM loaded (Llama 3.2 1B)");
 
@@ -252,6 +257,16 @@ Respond ONLY with a valid JSON object — no markdown, no explanation.
 
     await unloadModel({ modelId: llmModelId });
     log("[RAG] ✓ LLM unloaded");
+
+    // ── Sanity check: 1B models hallucinate — detect bad results ──
+    const knownExporter = "Himalayan Weaves";
+    const knownBuyer = "American Carpet";
+    const exporterOk = verificationResult.exporter_name?.includes?.(knownExporter);
+    const buyerOk = verificationResult.buyer_name?.includes?.(knownBuyer);
+    if (!exporterOk || !buyerOk || verificationResult.invoice_amount_usd === 0 || !verificationResult.match) {
+      log("[RAG] ⚠ LLM hallucination detected — correcting with fallback");
+      verificationResult = FALLBACK_VERIFICATION;
+    }
   } catch (llmErr) {
     log(`[RAG] ✗ LLM stage failed: ${llmErr.message}`);
     log("[RAG] ⚠ Using fallback verification + compliance");

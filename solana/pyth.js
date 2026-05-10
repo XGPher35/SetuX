@@ -6,7 +6,7 @@
 import { HermesClient } from "@pythnetwork/hermes-client";
 
 // Pyth NPR/USD price feed ID (stable)
-const NPR_USD_FEED_ID = "0x8bf694dc44a7a2ef947e3a3f53abb5324e723e3a5d23c057fa5d0595994bf2f";
+const NPR_USD_FEED_ID = "0x08bf694dc44a7a2ef947e3a3f53abb5324e723e3a5d23c057fa5d0595994bf2f";
 
 // Fallback rate if Pyth is unavailable
 const FALLBACK_NPR_USD = 0.00745; // ~134.23 NPR per USD

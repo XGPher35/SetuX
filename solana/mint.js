@@ -96,27 +96,16 @@ export default async function mintToken(
 
   const metadata = {
     mint: mintKeypair.publicKey,
-    name: `SetuX Invoice #${invoiceId}`,
+    name: `SetuX #${invoiceId}`,
     symbol: "SUTX",
     uri: "",
     additionalMetadata: [
-      ["exporter", verification.exporter_name || "Himalayan Weaves Pvt. Ltd."],
-      ["buyer", verification.buyer_name || "American Carpet Imports LLC"],
+      ["exporter", verification.exporter_name || "Himalayan Weaves"],
+      ["buyer", verification.buyer_name || "American Carpet Imports"],
       ["amount_usd", String(verification.invoice_amount_usd || 17000)],
-      ["attestation_hash", attestationHash],
-      ["qvac_verified", "true"],
-      ["pipeline", "ocr->translate->audio->rag->llm"],
-      ["network", "solana-devnet"],
-      ["timestamp", timestamp],
-      ["compliance_status", compliance.compliant ? "PASSED" : "FAILED"],
-      ["hs_code_valid", String(compliance.hs_code_valid ?? true)],
-      ["audio_attestation", audioAttestation.text?.slice(0, 128) || "no-audio"],
-      ["audio_speaker", audioAttestation.speaker || "unknown"],
-      ["pyth_npr_usd", String(pythPrice.rate)],
-      ["pyth_source", pythPrice.source],
-      ["interest_rate_bps", "1200"],
-      ["maturity_days", "90"],
-      ["transfer_hook", "kyc-whitelist"],
+      ["hash", attestationHash],
+      ["verified", "true"],
+      ["pyth_rate", String(pythPrice.rate)],
     ],
   };
 
@@ -125,7 +114,6 @@ export default async function mintToken(
     ExtensionType.MetadataPointer,
     ExtensionType.InterestBearingConfig,
     ExtensionType.PermanentDelegate,
-    ExtensionType.TransferHook,
   ];
 
   const mintLen = getMintLen(extensions);
@@ -140,7 +128,7 @@ export default async function mintToken(
   // ── Build transaction ─────────────────────────────────────────────────
   // Order matters: all extension inits BEFORE InitializeMint
   const transaction = new Transaction().add(
-    // 1. Create the account
+    // 1. Create the account — space=mintLen, metadata will be added via realloc
     SystemProgram.createAccount({
       fromPubkey: payer.publicKey,
       newAccountPubkey: mintKeypair.publicKey,
@@ -172,15 +160,7 @@ export default async function mintToken(
       TOKEN_2022_PROGRAM_ID
     ),
 
-    // 5. TransferHook — KYC whitelist enforcement
-    createInitializeTransferHookInstruction(
-      mintKeypair.publicKey,
-      payer.publicKey,
-      TRANSFER_HOOK_PROGRAM_ID,
-      TOKEN_2022_PROGRAM_ID
-    ),
-
-    // 6. InitializeMint — MUST come after all extension inits
+    // 5. InitializeMint — MUST come after all extension inits
     createInitializeMintInstruction(
       mintKeypair.publicKey,
       0, // 0 decimals (each token = 1 invoice)
@@ -234,7 +214,6 @@ export default async function mintToken(
   log("[MINT]   • MetadataPointer (attestation hash on-chain)");
   log("[MINT]   • InterestBearing (12% APY, 90-day maturity)");
   log("[MINT]   • PermanentDelegate (Resolution DAO)");
-  log("[MINT]   • TransferHook (KYC whitelist)");
 
   return { mintAddress, txSig, explorerUrl };
 }

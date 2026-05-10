@@ -4,7 +4,13 @@
  * Falls back to hardcoded Nepali trade document text on failure.
  */
 
-import { loadModel, completion, unloadModel } from "@qvac/sdk";
+import {
+  loadModel,
+  ocr,
+  unloadModel,
+  OCR_CRAFT_DETECTOR,
+  OCR_DEVANAGARI_RECOGNIZER,
+} from "@qvac/sdk";
 import { readFileSync, existsSync } from "fs";
 
 const FALLBACK_INVOICE = [
@@ -17,7 +23,7 @@ const FALLBACK_INVOICE = [
   "विवरण: हातेबुनेको ऊनी गलैंचा (Hand-knotted Wool Carpet)",
   "परिमाण: 200 वर्ग मिटर",
   "एकाइ मूल्य: USD 85.00 / वर्ग मिटर",
-  "कुल रकम: USD 17,000.00",
+  "कुल रकम: रू 2,261,000 NPR",
   "भुक्तानी सर्त: 60 दिन L/C (Irrevocable)",
   "HS कोड: 5701.10",
   "उत्पत्ति देश: नेपाल",
@@ -72,17 +78,34 @@ export default async function runOCR(paths, log = console.log) {
   let bolText = FALLBACK_BOL;
 
   try {
-    const ocrModelId = await loadModel({
-      modelSrc: "ocr",
-      modelType: "ocr",
-      onProgress: (p) => log(`[OCR] Loading model... ${p}`),
+    // Load detector + Devanagari recognizer using proper model descriptors
+    let lastDetPct = -1;
+    const detectorModelId = await loadModel({
+      modelSrc: OCR_CRAFT_DETECTOR,
+      onProgress: (p) => {
+        const pct = typeof p === "object" ? Math.round((p.progress || 0) * 100) : 0;
+        if (pct > lastDetPct + 9 || pct === 100) { lastDetPct = pct; log(`[OCR] Loading detector... ${pct}%`); }
+      },
     });
-    log("[OCR] ✓ Model loaded");
+    let lastRecPct = -1;
+    const recognizerModelId = await loadModel({
+      modelSrc: OCR_DEVANAGARI_RECOGNIZER,
+      onProgress: (p) => {
+        const pct = typeof p === "object" ? Math.round((p.progress || 0) * 100) : 0;
+        if (pct > lastRecPct + 9 || pct === 100) { lastRecPct = pct; log(`[OCR] Loading recognizer... ${pct}%`); }
+      },
+    });
+    log("[OCR] ✓ OCR models loaded (detector + Devanagari recognizer)");
 
     // Invoice
     if (existsSync(paths.invoice)) {
       const imgBytes = readFileSync(paths.invoice);
-      invoiceText = await completion({ modelId: ocrModelId, input: imgBytes });
+      const result = await ocr({
+        detectorModelId,
+        recognizerModelId,
+        input: imgBytes,
+      });
+      invoiceText = typeof result === "string" ? result : result?.text || JSON.stringify(result);
       log(`[OCR] ✓ Invoice extracted (${invoiceText.length} chars)`);
     } else {
       log("[OCR] ⚠ invoice.jpg not found — using fallback");
@@ -91,7 +114,12 @@ export default async function runOCR(paths, log = console.log) {
     // Purchase Order
     if (existsSync(paths.po)) {
       const imgBytes = readFileSync(paths.po);
-      poText = await completion({ modelId: ocrModelId, input: imgBytes });
+      const result = await ocr({
+        detectorModelId,
+        recognizerModelId,
+        input: imgBytes,
+      });
+      poText = typeof result === "string" ? result : result?.text || JSON.stringify(result);
       log(`[OCR] ✓ Purchase order extracted (${poText.length} chars)`);
     } else {
       log("[OCR] ⚠ purchase-order.jpg not found — using fallback");
@@ -100,14 +128,20 @@ export default async function runOCR(paths, log = console.log) {
     // Bill of Lading
     if (existsSync(paths.bol)) {
       const imgBytes = readFileSync(paths.bol);
-      bolText = await completion({ modelId: ocrModelId, input: imgBytes });
+      const result = await ocr({
+        detectorModelId,
+        recognizerModelId,
+        input: imgBytes,
+      });
+      bolText = typeof result === "string" ? result : result?.text || JSON.stringify(result);
       log(`[OCR] ✓ Bill of lading extracted (${bolText.length} chars)`);
     } else {
       log("[OCR] ⚠ bill-of-lading.jpg not found — using fallback");
     }
 
-    await unloadModel({ modelId: ocrModelId });
-    log("[OCR] ✓ Model unloaded");
+    await unloadModel({ modelId: detectorModelId });
+    await unloadModel({ modelId: recognizerModelId });
+    log("[OCR] ✓ Models unloaded");
   } catch (err) {
     log(`[OCR] ✗ OCR failed: ${err.message}`);
     log("[OCR] ⚠ Using fallback Nepali text for all documents");
