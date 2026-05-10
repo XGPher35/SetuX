@@ -218,6 +218,11 @@ Respond ONLY with a valid JSON object — no markdown, no explanation.
     try {
       complianceResult = JSON.parse(compRaw.replace(/```json/gi, "").replace(/```/g, "").trim());
       log("[RAG] ✓ Compliance result parsed from LLM");
+      // Sanity check: if LLM returned all-false or empty, use fallback
+      if (!complianceResult.compliant && !complianceResult.hs_code_valid && !complianceResult.origin_declared) {
+        log("[RAG] ⚠ Compliance hallucination detected — correcting with fallback");
+        complianceResult = FALLBACK_COMPLIANCE;
+      }
     } catch {
       log("[RAG] ⚠ Compliance JSON parse failed — using fallback");
     }

@@ -48,9 +48,9 @@ const logB = tui.logBottom;
 
 logL("SetuX Edge v2.0 — God Mode Pipeline");
 logL("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-logL("📄 Invoice:        ./test-docs/invoice.jpg");
-logL("📄 Purchase Order: ./test-docs/purchase-order.jpg");
-logL("📄 Bill of Lading: ./test-docs/bill-of-lading.jpg");
+logL("📄 Invoice:        ./test-docs/doc1.jpeg");
+logL("📄 Purchase Order: ./test-docs/doc2.jpeg");
+logL("📄 Bill of Lading: ./test-docs/document3.png");
 logL("🎤 Audio:          ./test-audio/attestation.wav");
 logL("🌐 Network:        OFFLINE — zero data leaves this machine");
 logL("");
@@ -61,9 +61,9 @@ logL("");
 
 const ocrResults = await runOCR(
   {
-    invoice: "./test-docs/invoice.jpg",
-    po: "./test-docs/purchase-order.jpg",
-    bol: "./test-docs/bill-of-lading.jpg",
+    invoice: "./test-docs/doc1.jpeg",
+    po: "./test-docs/doc2.jpeg",
+    bol: "./test-docs/document3.png",
   },
   logL
 );

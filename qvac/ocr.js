@@ -99,44 +99,41 @@ export default async function runOCR(paths, log = console.log) {
 
     // Invoice
     if (existsSync(paths.invoice)) {
-      const imgBytes = readFileSync(paths.invoice);
-      const result = await ocr({
-        detectorModelId,
-        recognizerModelId,
-        input: imgBytes,
+      const { blocks } = ocr({
+        modelId: recognizerModelId,
+        image: paths.invoice,
       });
-      invoiceText = typeof result === "string" ? result : result?.text || JSON.stringify(result);
+      const blks = await blocks;
+      invoiceText = blks.map((b) => b.text).join("\n");
       log(`[OCR] ✓ Invoice extracted (${invoiceText.length} chars)`);
     } else {
-      log("[OCR] ⚠ invoice.jpg not found — using fallback");
+      log("[OCR] ⚠ invoice not found — using fallback");
     }
 
     // Purchase Order
     if (existsSync(paths.po)) {
-      const imgBytes = readFileSync(paths.po);
-      const result = await ocr({
-        detectorModelId,
-        recognizerModelId,
-        input: imgBytes,
+      const { blocks } = ocr({
+        modelId: recognizerModelId,
+        image: paths.po,
       });
-      poText = typeof result === "string" ? result : result?.text || JSON.stringify(result);
+      const blks = await blocks;
+      poText = blks.map((b) => b.text).join("\n");
       log(`[OCR] ✓ Purchase order extracted (${poText.length} chars)`);
     } else {
-      log("[OCR] ⚠ purchase-order.jpg not found — using fallback");
+      log("[OCR] ⚠ purchase-order not found — using fallback");
     }
 
     // Bill of Lading
     if (existsSync(paths.bol)) {
-      const imgBytes = readFileSync(paths.bol);
-      const result = await ocr({
-        detectorModelId,
-        recognizerModelId,
-        input: imgBytes,
+      const { blocks } = ocr({
+        modelId: recognizerModelId,
+        image: paths.bol,
       });
-      bolText = typeof result === "string" ? result : result?.text || JSON.stringify(result);
+      const blks = await blocks;
+      bolText = blks.map((b) => b.text).join("\n");
       log(`[OCR] ✓ Bill of lading extracted (${bolText.length} chars)`);
     } else {
-      log("[OCR] ⚠ bill-of-lading.jpg not found — using fallback");
+      log("[OCR] ⚠ bill-of-lading not found — using fallback");
     }
 
     await unloadModel({ modelId: detectorModelId });
