@@ -1,0 +1,22 @@
+[package]
+name = "setux-transfer-hook"
+version = "0.1.0"
+description = "SetuX Transfer Hook — On-chain KYC whitelist enforcement for Token-2022 invoice tokens"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "setux_transfer_hook"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.30.1"
+anchor-spl = { version = "0.30.1", features = ["token-2022"] }
+spl-transfer-hook-interface = "0.6.3"
+spl-tlv-account-resolution = "0.6.3"

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Lockfile (optional — remove this line if you want deterministic installs)
+package-lock.json
+
+# Solana keypair (NEVER commit private keys)
+keypair.json
+
+# Anchor build artifacts
+programs/transfer-hook/target/
+programs/transfer-hook/.anchor/
+
+# Test documents (user-provided, not tracked)
+test-docs/*.jpg
+test-docs/*.png
+test-docs/*.pdf
+test-audio/*.wav
+test-audio/*.mp3
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
