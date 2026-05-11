@@ -1,7 +1,7 @@
 /**
  * Advanced Solana Token-2022 Mint — All Extensions
  * - MetadataPointer: IPFS CID + SHA-256 Merkle root
- * - InterestBearing: 12% APY encoded at protocol level
+ * - InterestBearing: 15% APY encoded at protocol level
  * - PermanentDelegate: Resolution DAO seizure/burn capability
  * - TransferHook: On-chain KYC whitelist enforcement
  */
@@ -145,11 +145,11 @@ export default async function mintToken(
       TOKEN_2022_PROGRAM_ID
     ),
 
-    // 3. InterestBearing — 12% APY = 1200 basis points
+    // 3. InterestBearing — 15% APY = 1500 basis points
     createInitializeInterestBearingMintInstruction(
       mintKeypair.publicKey,
       payer.publicKey, // rate authority
-      1200, // 12% APY in basis points
+      1500, // 15% APY in basis points
       TOKEN_2022_PROGRAM_ID
     ),
 
@@ -212,7 +212,7 @@ export default async function mintToken(
   log(`[MINT] ✓ Explorer: ${explorerUrl}`);
   log("[MINT] ✓ Extensions active:");
   log("[MINT]   • MetadataPointer (attestation hash on-chain)");
-  log("[MINT]   • InterestBearing (12% APY, 90-day maturity)");
+  log("[MINT]   • InterestBearing (15% APY, 90-day maturity)");
   log("[MINT]   • PermanentDelegate (Resolution DAO)");
 
   return { mintAddress, txSig, explorerUrl };

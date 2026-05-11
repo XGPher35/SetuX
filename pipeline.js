@@ -14,7 +14,7 @@
  *
  * Token-2022 Extensions:
  *   • MetadataPointer — attestation hash + trade metadata on-chain
- *   • InterestBearing — 12% APY native yield as invoice matures
+ *   • InterestBearing — 15% APY native yield as invoice matures
  *   • PermanentDelegate — Resolution DAO seizure/burn on default
  *   • TransferHook — on-chain KYC whitelist enforcement
  *

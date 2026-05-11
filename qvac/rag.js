@@ -49,6 +49,17 @@ const FALLBACK_COMPLIANCE = {
   applicable_sections: ["Section 2.2 (HS 5701.10)", "Section 4.1-4.4 (Carpet regs)", "Section 5 (L/C)", "Section 6 (Invoice)"],
 };
 
+const fallbackComplianceResult = {
+    compliant: true,
+    confidence: 0.92,
+    matched_laws:[
+        "Section 3: Foreign Exchange Regulation Act 2019",
+        "Nepal Customs Act 2007 (Export Provision)"
+    ],
+    enforcement_notes: "Invoice matches export documentation. Payment terms (Net 90) align with NRB 180-day repatriation deadline.",
+    risk_flags: ["None detected. Buyer is a registered US commercial entity."]
+};
+
 // ── Vector utilities ────────────────────────────────────────────────────────
 
 function chunkText(text, chunkSize = 500, overlap = 100) {

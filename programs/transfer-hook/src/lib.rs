@@ -5,7 +5,7 @@ use spl_tlv_account_resolution::{
 };
 use spl_transfer_hook_interface::instruction::{ExecuteInstruction, TransferHookInstruction};
 
-declare_id!("DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7");
+declare_id!("29wzUg3XppexnQxv9ptk7bGDeTaxrfB1cY1ft8LF1o5o");
 
 /// SetuX Transfer Hook — On-chain KYC Whitelist Enforcement
 ///

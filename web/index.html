@@ -25,6 +25,7 @@
       <div class="nav-links">
         <a href="#pipeline">Pipeline</a>
         <a href="#token">Token</a>
+        <a href="#kyc">KYC Hook</a>
         <a href="#tech">Tech</a>
         <a href="https://github.com/XGPher35/SetuX" target="_blank" class="btn-nav">GitHub ↗</a>
       </div>
@@ -44,7 +45,7 @@
       <div class="stat"><span class="stat-val">$17,000</span><span class="stat-label">Invoice Value</span></div>
       <div class="stat"><span class="stat-val">5</span><span class="stat-label">AI Models</span></div>
       <div class="stat"><span class="stat-val">0</span><span class="stat-label">Cloud Uploads</span></div>
-      <div class="stat"><span class="stat-val">12%</span><span class="stat-label">APY</span></div>
+      <div class="stat"><span class="stat-val">15%</span><span class="stat-label">APY</span></div>
     </div>
   </header>
 
@@ -92,7 +93,7 @@
         <div class="stage-icon">⛓️</div>
         <div class="stage-num">06</div>
         <h3>Token-2022 Mint</h3>
-        <p>Minted on Solana devnet with MetadataPointer, InterestBearing (12% APY), and PermanentDelegate extensions.</p>
+        <p>Minted on Solana devnet with MetadataPointer, InterestBearing (15% APY), and PermanentDelegate extensions.</p>
         <div class="stage-tag">spl-token-2022</div>
       </div>
     </div>
@@ -134,12 +135,82 @@
       </div>
       <div class="token-extensions">
         <span class="ext">MetadataPointer</span>
-        <span class="ext">InterestBearing 12%</span>
+        <span class="ext">InterestBearing 15%</span>
         <span class="ext">PermanentDelegate</span>
       </div>
       <div class="token-actions">
         <a href="https://explorer.solana.com/address/3is61ysVCAB75tq2cLXnprYfJ8KF8135MrMccxopBzgM?cluster=devnet" target="_blank" class="btn btn-primary">View on Explorer ↗</a>
         <a href="https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Fsetux-edge.app%2Fapi%2Factions%2Ffund%3Fmint%3D3is61ysVCAB75tq2cLXnprYfJ8KF8135MrMccxopBzgM" target="_blank" class="btn btn-ghost">Fund via Blink ⚡</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KYC Enforcement Demo -->
+  <section id="kyc">
+    <h2 class="section-title">Transfer Hook <span class="gradient-text">KYC Enforcement</span></h2>
+    <p class="section-sub">On-chain whitelist prevents unauthorized transfers — click to simulate</p>
+    <div class="kyc-demo">
+      <div class="kyc-steps">
+        <div class="kyc-step" id="kyc-step-1">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <span class="step-title">Transfer to Unauthorized Wallet</span>
+          </div>
+          <div class="step-body">
+            <div class="terminal-line dim">$ transferChecked(payerATA → buyerATA, 1 token)</div>
+            <div class="terminal-line hidden error" data-reveal="1">
+              ✗ REVERTED — Error 0x1770: "Destination wallet is not on the KYC whitelist"
+            </div>
+            <div class="terminal-line hidden success" data-reveal="1">
+              Transfer Hook intercepted the SPL transfer and rejected it.
+            </div>
+          </div>
+        </div>
+        <div class="kyc-step locked" id="kyc-step-2">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <span class="step-title">Add Buyer to KYC Whitelist</span>
+          </div>
+          <div class="step-body">
+            <div class="terminal-line dim">$ setux_transfer_hook::add_to_whitelist(buyer_pubkey)</div>
+            <div class="terminal-line hidden success" data-reveal="2">
+              ✓ 7xKm...4qPz added to KYC whitelist PDA
+            </div>
+            <div class="terminal-line hidden dim" data-reveal="2">
+              Whitelist PDA updated — wallet now authorized for Token-2022 transfers.
+            </div>
+          </div>
+        </div>
+        <div class="kyc-step locked" id="kyc-step-3">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <span class="step-title">Retry Transfer After Whitelisting</span>
+          </div>
+          <div class="step-body">
+            <div class="terminal-line dim">$ transferChecked(payerATA → buyerATA, 1 token)</div>
+            <div class="terminal-line hidden success" data-reveal="3">
+              ✓ Transfer SUCCEEDED — buyer is now KYC-verified on-chain
+            </div>
+            <div class="terminal-line hidden success" data-reveal="3">
+              tx: 2faiPi4bk...GvZHDR6
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kyc-controls">
+        <button id="kyc-btn" class="btn btn-primary" onclick="advanceKYC()">
+          ▶ Step 1: Attempt Transfer
+        </button>
+        <button id="kyc-reset" class="btn btn-ghost hidden" onclick="resetKYC()">↺ Reset</button>
+      </div>
+      <div class="kyc-diagram">
+        <div class="diagram-flow">
+          <div class="flow-node sender">Exporter<br><span>Himalayan Weaves</span></div>
+          <div class="flow-arrow" id="arrow-1">→</div>
+          <div class="flow-node hook" id="hook-node">Transfer Hook<br><span>KYC Check</span></div>
+          <div class="flow-arrow" id="arrow-2">→</div>
+          <div class="flow-node receiver">Buyer<br><span>American Carpet</span></div>
+        </div>
       </div>
     </div>
   </section>
