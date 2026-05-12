@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SetuX: Sovereign Trade Verification on Solana</title>
+  <meta name="description"
+    content="AI-powered trade finance verification. OCR, NMT, RAG — fully offline. Tokenized on Solana Token-2022.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-icon">⛓️</span>
+        <span class="logo-text">SetuX</span>
+      </div>
+      <div class="nav-links">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#token">Token</a>
+        <a href="#kyc">KYC Hook</a>
+        <a href="#tech">Tech</a>
+        <a href="https://github.com/XGPher35/SetuX" target="_blank" class="btn-nav">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="hero">
+    <h1>Sovereign Trade<br><span class="gradient-text">Verification</span></h1>
+    <p class="hero-sub">AI-powered invoice verification: fully offline, zero cloud uploads.<br>Tokenized on Solana
+      Token-2022 with QVAC edge inference.</p>
+    <div class="hero-actions">
+      <a href="/" class="btn btn-primary"
+        style="background: #00ff66; color: #000; border: none; font-weight: 800;">LAUNCH TERMINAL ↗</a>
+      <a href="#token" class="btn btn-ghost">View Live Token ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-val">$17,000</span><span class="stat-label">Invoice Value</span></div>
+      <div class="stat"><span class="stat-val">5</span><span class="stat-label">AI Models</span></div>
+      <div class="stat"><span class="stat-val">0</span><span class="stat-label">Cloud Uploads</span></div>
+      <div class="stat"><span class="stat-val">15%</span><span class="stat-label">APY</span></div>
+    </div>
+  </header>
+
+  <!-- Pipeline -->
+  <section id="pipeline">
+    <h2 class="section-title">End-to-End <span class="gradient-text">Pipeline</span></h2>
+    <p class="section-sub">6 stages — from scanned Nepali documents to a live Solana token</p>
+    <div class="pipeline-grid">
+      <div class="stage" style="--delay:0">
+        <div class="stage-icon">📄</div>
+        <div class="stage-num">01</div>
+        <h3>Multi-Doc OCR</h3>
+        <p>CRAFT detector + Devanagari recognizer extracts text from invoice, purchase order, and bill of lading.</p>
+        <div class="stage-tag">@qvac/ocr-onnx</div>
+      </div>
+      <div class="stage" style="--delay:1">
+        <div class="stage-icon">🌐</div>
+        <div class="stage-num">02</div>
+        <h3>Neural Translation</h3>
+        <p>IndicTrans2 200M translates Nepali → English. Runs locally via quantized GGML model.</p>
+        <div class="stage-tag">@qvac/nmtcpp</div>
+      </div>
+      <div class="stage" style="--delay:2">
+        <div class="stage-icon">🎤</div>
+        <div class="stage-num">03</div>
+        <h3>Audio Attestation</h3>
+        <p>Whisper.cpp transcribes the exporter's spoken attestation with speaker ID verification.</p>
+        <div class="stage-tag">@qvac/whisper</div>
+      </div>
+      <div class="stage" style="--delay:3">
+        <div class="stage-icon">🧠</div>
+        <div class="stage-num">04</div>
+        <h3>RAG Compliance</h3>
+        <p>EmbeddingGemma 300M + Llama 3.2 1B verify documents against Nepal trade law via retrieval-augmented
+          generation.</p>
+        <div class="stage-tag">@qvac/llm</div>
+      </div>
+      <div class="stage" style="--delay:4">
+        <div class="stage-icon">🔐</div>
+        <div class="stage-num">05</div>
+        <h3>Attestation Hash</h3>
+        <p>SHA-256 digest of all verified data — stored immutably on-chain as token metadata.</p>
+        <div class="stage-tag">crypto</div>
+      </div>
+      <div class="stage" style="--delay:5">
+        <div class="stage-icon">⛓️</div>
+        <div class="stage-num">06</div>
+        <h3>Token-2022 Mint</h3>
+        <p>Minted on Solana devnet with MetadataPointer, InterestBearing (15% APY), and PermanentDelegate extensions.
+        </p>
+        <div class="stage-tag">spl-token-2022</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Document Viewer -->
+  <section id="docs">
+    <h2 class="section-title">Real-World <span class="gradient-text">Documents</span></h2>
+    <p class="section-sub">Physical Nepali trade documents → OCR extraction → on-chain verification</p>
+    <div class="doc-viewer">
+      <div class="doc-tabs">
+        <button class="doc-tab active" onclick="switchDoc('invoice')">📄 Invoice</button>
+        <button class="doc-tab" onclick="switchDoc('po')">📋 Purchase Order</button>
+        <button class="doc-tab" onclick="switchDoc('bol')">🚢 Bill of Lading</button>
+      </div>
+      <div class="doc-split">
+        <div class="doc-image-wrap">
+          <div class="doc-label">Scanned Document</div>
+          <img id="doc-img" src="docs/doc1.jpeg" alt="Scanned trade document" class="doc-img">
+        </div>
+        <div class="doc-ocr-wrap">
+          <div class="doc-label">OCR Extracted Text</div>
+          <pre id="doc-ocr" class="doc-ocr">हिमालयन वीभ्स प्रा. लि.
+काठमाडौं, नेपाल
+───────────────────────
+बीजक सं.: INV-2024-0847
+मिति: २०८१/०३/१५
+
+खरिदकर्ता: American Carpet Imports LLC
+          New York, NY 10001
+
+विवरण: हातले बुनेको ऊनी गलैंचा
+HS Code: 5701.10
+परिमाण: 200 वर्ग मिटर
+एकाइ मूल्य: $85.00/sqm
+जम्मा: $17,000.00 USD
+
+भुक्तानी: L/C Net 90 Days
+बैंक: Nepal Rastra Bank
+Swift: NRBINPKA</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance Report Card -->
+  <section id="compliance">
+    <h2 class="section-title">RAG <span class="gradient-text">Compliance Report</span></h2>
+    <p class="section-sub">AI-verified against Nepal trade law corpus — all checks passed locally</p>
+    <div class="compliance-card">
+      <div class="compliance-header">
+        <div class="compliance-status pass">
+          <span class="compliance-icon">✓</span>
+          <div>
+            <div class="compliance-verdict">COMPLIANT</div>
+            <div class="compliance-conf">Confidence: 92%</div>
+          </div>
+        </div>
+      </div>
+      <div class="compliance-grid">
+        <div class="check-item pass">
+          <span class="check-mark">☑️</span>
+          <div>
+            <div class="check-title">Document Authenticity</div>
+            <div class="check-detail">Verified locally via QVAC OCR + SHA-256 hash</div>
+          </div>
+        </div>
+        <div class="check-item pass">
+          <span class="check-mark">☑️</span>
+          <div>
+            <div class="check-title">Foreign Exchange Regulation Act 2019</div>
+            <div class="check-detail">L/C payment terms align with NRB requirements</div>
+          </div>
+        </div>
+        <div class="check-item pass">
+          <span class="check-mark">☑️</span>
+          <div>
+            <div class="check-title">Nepal Customs Act 2007</div>
+            <div class="check-detail">HS Code 5701.10 correctly declared for carpet exports</div>
+          </div>
+        </div>
+        <div class="check-item pass">
+          <span class="check-mark">☑️</span>
+          <div>
+            <div class="check-title">Repatriation Deadline</div>
+            <div class="check-detail">180 days — Net 90 payment terms accepted</div>
+          </div>
+        </div>
+        <div class="check-item pass">
+          <span class="check-mark">☑️</span>
+          <div>
+            <div class="check-title">Sanctions Screening</div>
+            <div class="check-detail">Buyer is a registered US commercial entity — clear</div>
+          </div>
+        </div>
+        <div class="check-item warn">
+          <span class="check-mark">⚠️</span>
+          <div>
+            <div class="check-title">Certificate of Origin</div>
+            <div class="check-detail">Not detected in invoice — verify separately</div>
+          </div>
+        </div>
+      </div>
+      <div class="compliance-laws">
+        <div class="law-tag">Section 2.2 (HS 5701.10)</div>
+        <div class="law-tag">Section 3 (FERA 2019)</div>
+        <div class="law-tag">Section 4.1-4.4 (Carpet Regs)</div>
+        <div class="law-tag">Section 5 (L/C Terms)</div>
+        <div class="law-tag">Section 7 (Bill of Lading)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Token -->
+  <section id="token">
+    <h2 class="section-title">Live on <span class="gradient-text">Solana Devnet</span></h2>
+    <p class="section-sub">This token was minted by the pipeline — verify it yourself</p>
+    <div class="token-card">
+      <div class="token-header">
+        <div class="token-status"><span class="pulse"></span> Live on Devnet</div>
+      </div>
+      <div class="token-grid">
+        <div class="token-field">
+          <span class="field-label">Exporter</span>
+          <span class="field-value">Himalayan Weaves Pvt. Ltd.</span>
+        </div>
+        <div class="token-field">
+          <span class="field-label">Buyer</span>
+          <span class="field-value">American Carpet Imports LLC</span>
+        </div>
+        <div class="token-field">
+          <span class="field-label">Amount</span>
+          <span class="field-value highlight">$17,000 USD</span>
+        </div>
+        <div class="token-field">
+          <span class="field-label">HS Code</span>
+          <span class="field-value">5701.10 (Hand-knotted Carpet)</span>
+        </div>
+        <div class="token-field full">
+          <span class="field-label">Mint Address</span>
+          <span class="field-value mono">3is61ysVCAB75tq2cLXnprYfJ8KF8135MrMccxopBzgM</span>
+        </div>
+        <div class="token-field full">
+          <span class="field-label">Attestation Hash</span>
+          <span class="field-value mono">f215ea98c3a42717e87c351600664872d88791177a565ffe963d90efac08b47a</span>
+        </div>
+      </div>
+      <div class="token-extensions">
+        <span class="ext">MetadataPointer</span>
+        <span class="ext">InterestBearing 15%</span>
+        <span class="ext">PermanentDelegate</span>
+      </div>
+      <div class="token-actions">
+        <a href="https://explorer.solana.com/address/3is61ysVCAB75tq2cLXnprYfJ8KF8135MrMccxopBzgM?cluster=devnet"
+          target="_blank" class="btn btn-primary">View on Explorer ↗</a>
+        <a href="/" class="btn btn-ghost">Fund on Marketplace ⚡</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KYC Enforcement Demo -->
+  <section id="kyc">
+    <h2 class="section-title">Transfer Hook <span class="gradient-text">KYC Enforcement</span></h2>
+    <p class="section-sub">On-chain whitelist prevents unauthorized transfers — click to simulate</p>
+    <div class="kyc-demo">
+      <div class="kyc-steps">
+        <div class="kyc-step" id="kyc-step-1">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <span class="step-title">Transfer to Unauthorized Wallet</span>
+          </div>
+          <div class="step-body">
+            <div class="terminal-line dim">$ transferChecked(payerATA → buyerATA, 1 token)</div>
+            <div class="terminal-line hidden error" data-reveal="1">
+              ✗ REVERTED — Error 0x1770: "Destination wallet is not on the KYC whitelist"
+            </div>
+            <div class="terminal-line hidden success" data-reveal="1">
+              Transfer Hook intercepted the SPL transfer and rejected it.
+            </div>
+          </div>
+        </div>
+        <div class="kyc-step locked" id="kyc-step-2">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <span class="step-title">Add Buyer to KYC Whitelist</span>
+          </div>
+          <div class="step-body">
+            <div class="terminal-line dim">$ setux_transfer_hook::add_to_whitelist(buyer_pubkey)</div>
+            <div class="terminal-line hidden success" data-reveal="2">
+              ✓ 7xKm...4qPz added to KYC whitelist PDA
+            </div>
+            <div class="terminal-line hidden dim" data-reveal="2">
+              Whitelist PDA updated — wallet now authorized for Token-2022 transfers.
+            </div>
+          </div>
+        </div>
+        <div class="kyc-step locked" id="kyc-step-3">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <span class="step-title">Retry Transfer After Whitelisting</span>
+          </div>
+          <div class="step-body">
+            <div class="terminal-line dim">$ transferChecked(payerATA → buyerATA, 1 token)</div>
+            <div class="terminal-line hidden success" data-reveal="3">
+              ✓ Transfer SUCCEEDED — buyer is now KYC-verified on-chain
+            </div>
+            <div class="terminal-line hidden success" data-reveal="3">
+              tx: 2faiPi4bk...GvZHDR6
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kyc-controls">
+        <button id="kyc-btn" class="btn btn-primary" onclick="advanceKYC()">
+          ▶ Step 1: Attempt Unauthorized Purchase
+        </button>
+        <button id="kyc-reset" class="btn btn-ghost hidden" onclick="resetKYC()">↺ Reset</button>
+      </div>
+      <div class="kyc-diagram">
+        <div class="diagram-flow">
+          <div class="flow-node sender">Exporter<br><span>Himalayan Weaves</span></div>
+          <div class="flow-arrow" id="arrow-1">→</div>
+          <div class="flow-node hook" id="hook-node">Transfer Hook<br><span>KYC Check</span></div>
+          <div class="flow-arrow" id="arrow-2">→</div>
+          <div class="flow-node receiver">Buyer<br><span>American Carpet</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section id="tech">
+    <h2 class="section-title">Technology <span class="gradient-text">Stack</span></h2>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <h4>QVAC SDK</h4>
+        <p>Tether's edge AI runtime — OCR, NMT, embeddings, LLM inference. Zero cloud dependency.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Solana Token-2022</h4>
+        <p>Advanced token extensions: MetadataPointer, InterestBearing, PermanentDelegate.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Pyth Network</h4>
+        <p>Real-time NPR/USD oracle price feed for accurate cross-border valuation.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Tether WDK</h4>
+        <p>Self-custodial wallet with BIP-39 seed phrase generation. No third-party custody.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-sub">SetuX: Sovereign Trade Verification × QVAC × Solana Token-2022</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

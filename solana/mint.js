@@ -39,7 +39,7 @@ const LENGTH_SIZE = 4;
 
 // Placeholder Transfer Hook program ID — replace with deployed program
 const TRANSFER_HOOK_PROGRAM_ID = new PublicKey(
-  "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7"
+  "29wzUg3XppexnQxv9ptk7bGDeTaxrfB1cY1ft8LF1o5o"
 );
 
 /**

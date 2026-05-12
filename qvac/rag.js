@@ -288,6 +288,24 @@ Respond ONLY with a valid JSON object — no markdown, no explanation.
     log("[RAG] ⚠ Using fallback verification + compliance");
   }
 
+  // ── Name consistency check ──
+  const exporterName = verificationResult.exporter_name || "";
+  const cleanInvoice = (translated.invoice || "").toLowerCase().replace(/pvt\.?/g, "private");
+  const cleanName = exporterName.toLowerCase().replace(/pvt\.?/g, "private");
+  
+  // Extract primary name part to handle variations like "Himalayan Weaves" vs "Himalayan Weaves Pvt Ltd"
+  const mainNamePart = cleanName.split(/(private|ltd|limited|co\.)/)[0].trim();
+  
+  if (mainNamePart && !cleanInvoice.includes(mainNamePart)) {
+    verificationResult.match = false;
+    if (!verificationResult.discrepancies) verificationResult.discrepancies = [];
+    verificationResult.discrepancies.push("Exporter name mismatch: typed name not found in invoice document");
+    log("[RAG] ✗ NAME MISMATCH DETECTED");
+    complianceResult.compliant = false; // Prevent minting
+  } else if (mainNamePart) {
+    log("[RAG] ✓ Name verified in document");
+  }
+
   // ── Log results ───────────────────────────────────────────────────────
   if (verificationResult.match) {
     log("[RAG] ✓ CROSS-VERIFICATION: MATCH CONFIRMED");
