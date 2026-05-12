@@ -1,0 +1,15 @@
+/home/sk/Desktop/SetuX/target/debug/deps/blake3-f4250746f923fb7c.d: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/guts.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/platform.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_avx2.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_avx512.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/portable.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_sse2.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_sse41.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/traits.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/io.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/join.rs
+
+/home/sk/Desktop/SetuX/target/debug/deps/libblake3-f4250746f923fb7c.rmeta: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/guts.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/platform.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_avx2.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_avx512.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/portable.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_sse2.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_sse41.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/traits.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/io.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/join.rs
+
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/lib.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/guts.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/platform.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_avx2.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_avx512.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/portable.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_sse2.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/ffi_sse41.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/traits.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/io.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blake3-1.5.5/src/join.rs:

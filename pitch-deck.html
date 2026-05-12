@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SetuX Edge - Pitch Deck</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #0D2818;
+      --accent: #C9A84C;
+      --text: #F5F0E8;
+    }
+    .reveal {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text);
+    }
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      text-transform: none;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .reveal h1 { font-size: 3em; margin-bottom: 0.2em; }
+    .reveal h2 { font-size: 2em; margin-bottom: 0.5em; color: var(--accent); }
+    .reveal h3 { font-size: 1.5em; margin-bottom: 0.5em; }
+    .reveal p, .reveal li { font-size: 1em; font-weight: 300; line-height: 1.4; }
+    .accent { color: var(--accent); }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.8em; color: #a0aec0; }
+    
+    /* Layout Helpers */
+    .flex-col { display: flex; flex-direction: column; gap: 1rem; }
+    .flex-row { display: flex; flex-direction: row; gap: 2rem; justify-content: center; }
+    .col-half { flex: 1; text-align: left; padding: 1.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; }
+    .text-left { text-align: left; }
+    .big-number { font-size: 4em; font-weight: 800; color: var(--accent); line-height: 1; margin: 0; }
+    
+    /* Custom Elements */
+    .flow-diagram { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; font-weight: 600; flex-wrap: wrap; }
+    .flow-box { background: rgba(201,168,76,0.1); border: 1px solid var(--accent); padding: 1rem; border-radius: 6px; font-size: 0.8em; }
+    .flow-arrow { color: var(--accent); font-weight: bold; }
+    
+    .tech-list { text-align: left; width: 80%; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+    .tech-item { background: rgba(0,0,0,0.3); padding: 1rem 1.5rem; border-left: 4px solid var(--accent); border-radius: 4px; }
+    .tech-title { font-weight: 600; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.5rem; }
+    .tech-desc { font-size: 0.8em; opacity: 0.8; margin: 0 !important; }
+    
+    .table-container { width: 100%; display: flex; justify-content: center; margin-top: 2rem; }
+    .custom-table { border-collapse: collapse; width: 80%; text-align: left; font-size: 0.9em; }
+    .custom-table th, .custom-table td { padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .custom-table th { color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+    .custom-table tr:last-child td { border-bottom: none; }
+    
+    .footer-note { font-size: 0.5em; opacity: 0.5; position: absolute; bottom: -2rem; left: 0; right: 0; text-align: center; }
+    
+    ul { padding-left: 1.5em; }
+    li { margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1 -->
+      <section>
+        <h1>SetuX <span class="accent">Edge</span></h1>
+        <p style="font-size: 1.4em; font-weight: 400; margin-top: 1rem;">Sovereign AI at the edge.<br>Cryptographic recourse on-chain.</p>
+        <p class="mono" style="margin-top: 3rem; letter-spacing: 0.1em; color: var(--accent);">COLOSSEUM FRONTIER HACKATHON 2026</p>
+      </section>
+
+      <!-- Slide 2 -->
+      <section>
+        <h2>The Problem</h2>
+        <div style="margin: 3rem 0;">
+          <p class="big-number">$3.6B</p>
+          <p style="font-size: 1.2em; font-weight: 600;">SME financing gap in Nepal alone</p>
+        </div>
+        <ul style="display: inline-block; text-align: left; font-size: 1.1em;">
+          <li>Carpet, pashmina, and handicraft exporters in Kathmandu</li>
+          <li>Holding signed purchase orders from New York and London</li>
+          <li>Wait 60-90 days to get paid. Banks say no without collateral.</li>
+        </ul>
+      </section>
+
+      <!-- Slide 3 -->
+      <section>
+        <h2>Why Existing Solutions Fail</h2>
+        <div class="flex-row" style="margin-top: 3rem;">
+          <div class="col-half">
+            <h3 style="font-size: 1.2em;">Traditional Banks</h3>
+            <ul style="font-size: 0.85em;">
+              <li>Require 100% hard collateral</li>
+              <li>2-3 weeks processing time</li>
+              <li>Systematically reject SMEs</li>
+            </ul>
+          </div>
+          <div class="col-half">
+            <h3 style="font-size: 1.2em;">Existing DeFi (Huma, Credix)</h3>
+            <ul style="font-size: 0.85em;">
+              <li>Can't verify local Nepali documents</li>
+              <li>Forces exporters to upload highly sensitive trade secrets to public cloud APIs</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top: 2rem; font-weight: 600; font-size: 1.2em; color: var(--accent);">
+          The missing piece: privacy-preserving verification
+        </p>
+      </section>
+
+      <!-- Slide 4 -->
+      <section>
+        <h2>The Solution: SetuX Edge</h2>
+        <p style="font-size: 1.4em; margin-bottom: 3rem;">Local AI verification. Global crypto liquidity.</p>
+        <div class="flow-diagram">
+          <div class="flow-box">Physical Invoice</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box" style="background: rgba(0,255,102,0.1); border-color: #00ff66; color: #00ff66;">QVAC Offline AI</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">SHA-256 Hash</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">Solana Token-2022</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box" style="border-color: var(--accent);">Global LP Funds It</div>
+        </div>
+      </section>
+
+      <!-- Slide 5 -->
+      <section>
+        <h2>Zero Data Leaves The Device</h2>
+        <p style="font-size: 1em; opacity: 0.8; margin-bottom: 2rem;">Tether QVAC Edge AI Pipeline</p>
+        <div class="tech-list">
+          <div class="tech-item">
+            <div class="tech-title"><span>📄</span> OCR <span class="mono">@qvac/ocr-onnx</span></div>
+            <p class="tech-desc">Reads Devanagari text from scanned physical invoices</p>
+          </div>
+          <div class="tech-item">
+            <div class="tech-title"><span>🌐</span> Translation <span class="mono">@qvac/translation-nmtcpp</span></div>
+            <p class="tech-desc">Nepali → English localized offline translation</p>
+          </div>
+          <div class="tech-item">
+            <div class="tech-title"><span>🧠</span> RAG <span class="mono">@qvac/embed-llamacpp</span></div>
+            <p class="tech-desc">Checks vectors against Nepal Customs Act & FOREX Act 2019</p>
+          </div>
+          <div class="tech-item">
+            <div class="tech-title"><span>⚖️</span> LLM <span class="mono">@qvac/llm-llamacpp</span></div>
+            <p class="tech-desc">Cross-references all documents, outputs structured JSON</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6 -->
+      <section>
+        <h2>Institutional-Grade Compliance</h2>
+        <p style="margin-bottom: 2rem;">Solana Token-2022 Extensions</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; width: 80%; margin: 0 auto; text-align: left;">
+          <div class="tech-item">
+            <div class="tech-title" style="color: var(--accent);">MetadataPointer</div>
+            <p class="tech-desc">Attestation hash stored immutably on-chain</p>
+          </div>
+          <div class="tech-item">
+            <div class="tech-title" style="color: var(--accent);">InterestBearing</div>
+            <p class="tech-desc">15% APY accrues natively on the token</p>
+          </div>
+          <div class="tech-item">
+            <div class="tech-title" style="color: var(--accent);">PermanentDelegate</div>
+            <p class="tech-desc">Resolution DAO can seize fraudulent tokens</p>
+          </div>
+          <div class="tech-item">
+            <div class="tech-title" style="color: var(--accent);">TransferHook</div>
+            <p class="tech-desc">KYC enforced at validator level, not app level</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7 -->
+      <section>
+        <h2>The Business Model</h2>
+        <div class="table-container">
+          <table class="custom-table">
+            <tr>
+              <td>Invoice value</td>
+              <td style="font-weight: 600;">$17,000</td>
+            </tr>
+            <tr>
+              <td>Exporter receives</td>
+              <td style="color: #00ff66; font-weight: 600;">$14,450 <span style="font-size: 0.8em; opacity: 0.7;">(85% advance, instant)</span></td>
+            </tr>
+            <tr>
+              <td>SetuX spread</td>
+              <td style="font-weight: 600;">$2,550</td>
+            </tr>
+            <tr>
+              <td>LP earns</td>
+              <td style="color: var(--accent); font-weight: 600;">15% APY <span style="font-size: 0.8em; opacity: 0.7;">over 90 days</span></td>
+            </tr>
+          </table>
+        </div>
+        <p style="font-size: 1.5em; font-weight: 800; margin-top: 2rem;">Zero collateral. Zero bank. 90 seconds.</p>
+        <p class="mono" style="margin-top: 1rem; opacity: 0.6;">Context: Nepal bank SME loan rate = 9-14% annual + requires hard collateral</p>
+      </section>
+
+      <!-- Slide 8 -->
+      <section>
+        <h2>The Oracle Problem</h2>
+        <div class="flex-row" style="margin-top: 3rem;">
+          <div class="col-half">
+            <h3 style="color: var(--accent); font-size: 1.2em;">V1 — Privacy Solved</h3>
+            <ul style="font-size: 0.85em;">
+              <li>QVAC runs entirely locally</li>
+              <li>PermanentDelegate DAO for fraud recourse</li>
+              <li>Same architecture as BlackRock BUIDL fund</li>
+            </ul>
+          </div>
+          <div class="col-half">
+            <h3 style="color: #00ff66; font-size: 1.2em;">V2 — Authenticity Solved</h3>
+            <ul style="font-size: 0.85em;">
+              <li>zk-TLS via Reclaim Protocol</li>
+              <li>Documents proven direct from ASYCUDA portal</li>
+              <li>Hardware TEE attestation</li>
+              <li>Switchboard NPR/USD oracle</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9 -->
+      <section>
+        <h2>Traction</h2>
+        <ul style="display: inline-block; text-align: left; font-size: 1em; line-height: 1.6;">
+          <li><span class="accent">✓</span> Pipeline deployed and running on Solana devnet</li>
+          <li><span class="accent">✓</span> 4 QVAC models integrated into single inference flow</li>
+          <li><span class="accent">✓</span> Real Token-2022 mint: <span class="mono">3is61ysV...</span></li>
+          <li><span class="accent">✓</span> Nepal Customs Act + FOREX Act 2019 compliance engine</li>
+          <li><span class="accent">✓</span> Transfer Hook Anchor program written in Rust</li>
+          <li><span class="accent">✓</span> Built by team from Kathmandu with local exporter relationships</li>
+        </ul>
+      </section>
+
+      <!-- Slide 10 -->
+      <section>
+        <h2 style="font-size: 1.6em; line-height: 1.3; text-transform: none; color: var(--text);">
+          "We are building the verification layer that makes <span class="accent">$3.6B</span> of Nepali trade receivables legible to global DeFi."
+        </h2>
+        
+        <div style="margin: 3rem auto; text-align: left; width: fit-content;">
+          <div style="margin-bottom: 1rem;"><strong class="accent">1. Tether QVAC Track</strong><br><span style="font-size: 0.8em; opacity: 0.8;">Most complete QVAC integration in the hackathon</span></div>
+          <div style="margin-bottom: 1rem;"><strong class="accent">2. Superteam Nepal Track</strong><br><span style="font-size: 0.8em; opacity: 0.8;">Built in Kathmandu, for Kathmandu</span></div>
+          <div><strong class="accent">3. Colosseum Grand Prize</strong><br><span style="font-size: 0.8em; opacity: 0.8;">The missing real-world asset infrastructure for PayFi</span></div>
+        </div>
+
+        <p style="font-weight: 800; font-size: 1.2em; margin-top: 3rem;">
+          SetuX. Sovereign intelligence at the edge. Global liquidity on-chain.
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      transition: 'fade',
+      controls: false,
+      progress: true,
+      center: true,
+      keyboard: true
+    });
+  </script>
+</body>
+</html>

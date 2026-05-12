@@ -1,0 +1,14 @@
+/home/sk/Desktop/SetuX/target/debug/deps/uriparse-2e56d2dac4c02fb4.d: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/utility.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/authority.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/fragment.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/path.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/query.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/relative_reference.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/scheme.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/uri.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/uri_reference.rs
+
+/home/sk/Desktop/SetuX/target/debug/deps/liburiparse-2e56d2dac4c02fb4.rmeta: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/utility.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/authority.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/fragment.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/path.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/query.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/relative_reference.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/scheme.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/uri.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/uri_reference.rs
+
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/lib.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/utility.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/authority.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/fragment.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/path.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/query.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/relative_reference.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/scheme.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/uri.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uriparse-0.6.4/src/uri_reference.rs:

@@ -1,0 +1,10 @@
+/home/sk/Desktop/SetuX/target/debug/deps/spl_tlv_account_resolution-51f1ab80809c8571.d: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/account.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/error.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/pubkey_data.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/seeds.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/state.rs
+
+/home/sk/Desktop/SetuX/target/debug/deps/libspl_tlv_account_resolution-51f1ab80809c8571.rmeta: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/account.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/error.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/pubkey_data.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/seeds.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/state.rs
+
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/lib.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/account.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/error.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/pubkey_data.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/seeds.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-tlv-account-resolution-0.6.5/src/state.rs:

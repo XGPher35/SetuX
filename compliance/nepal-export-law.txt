@@ -1,0 +1,123 @@
+NEPAL EXPORT REGULATIONS — COMPLIANCE REFERENCE DOCUMENT
+=========================================================
+
+SECTION 1: EXPORT-IMPORT (CONTROL) ACT, 2013 (B.S. 2069)
+---------------------------------------------------------
+1.1 All exports from Nepal require a valid export license issued by the
+    Department of Commerce, Supplies and Consumer Protection (DoCSCP).
+1.2 The exporter must be registered with the Department of Industry or
+    the Office of the Company Registrar.
+1.3 Export of goods exceeding NPR 500,000 in value requires a Letter of
+    Credit (L/C) or advance payment arrangement through an authorized
+    commercial bank.
+1.4 The exporter must file an export declaration (Pragyapan Patra) with
+    Nepal Customs at the point of departure.
+
+SECTION 2: CUSTOMS ACT, 2007 (B.S. 2064)
+-----------------------------------------
+2.1 All exported goods must be classified under the Harmonized System (HS)
+    code as per Nepal's national tariff schedule.
+2.2 Carpet exports fall under HS 5701.10 (hand-knotted wool carpets) and
+    HS 5702.42 (machine-made carpets).
+2.3 Pashmina exports fall under HS 6214.20 (shawls, scarves of wool).
+2.4 Handicraft exports fall under HS Chapter 44 (wood), 46 (basketwork),
+    57 (carpets), 58 (tapestries), and 69 (ceramics).
+2.5 A Certificate of Origin (CO) must accompany all exports to claim
+    preferential tariff treatment under bilateral and multilateral trade
+    agreements (e.g., SAFTA, BIMSTEC).
+2.6 Customs valuation must follow the WTO Transaction Value method.
+    Invoice value is the primary basis; if rejected, customs may use
+    alternative methods (identical goods, similar goods, deductive, computed).
+
+SECTION 3: FOREIGN EXCHANGE REGULATION ACT, 2019 (B.S. 2019)
+-------------------------------------------------------------
+3.1 All export proceeds must be repatriated to Nepal within 180 days of
+    the date of shipment.
+3.2 Export proceeds must be received through an authorized dealer bank.
+3.3 Nepal Rastra Bank (NRB) may grant extensions for repatriation on a
+    case-by-case basis for amounts exceeding USD 100,000.
+3.4 Advance payment for exports is permitted up to USD 25,000 without
+    prior NRB approval. Amounts exceeding this require NRB clearance.
+
+SECTION 4: CARPET AND PASHMINA SPECIFIC REGULATIONS
+----------------------------------------------------
+4.1 The Carpet and Pashmina Development Board (CPDB) oversees quality
+    standards for carpet and pashmina exports.
+4.2 All carpet exports require a quality inspection certificate from CPDB.
+4.3 The Nepal Bureau of Standards and Metrology (NBSM) issues quality
+    marks for handicraft exports.
+4.4 Child labor certification: exporters must provide an ILO-compliant
+    declaration that no child labor was used in production.
+4.5 The minimum FOB value for hand-knotted carpet exports is USD 50 per
+    square meter. Invoices below this threshold may trigger customs scrutiny.
+
+SECTION 5: LETTER OF CREDIT REQUIREMENTS
+-----------------------------------------
+5.1 Irrevocable L/Cs are required for exports exceeding USD 10,000.
+5.2 The L/C must be issued by a bank acceptable to the exporter's bank.
+5.3 Documents required under typical L/C for carpet exports:
+    a) Commercial invoice (3 originals)
+    b) Packing list
+    c) Bill of lading or airway bill
+    d) Certificate of origin issued by FNCCI or CPDB
+    e) Quality inspection certificate
+    f) Insurance certificate (if CIF terms)
+    g) Fumigation certificate (for wool products)
+5.4 Discrepancies between the L/C terms and shipping documents are the
+    most common cause of payment delays.
+
+SECTION 6: INVOICE REQUIREMENTS
+--------------------------------
+6.1 The commercial invoice must contain:
+    a) Full name and address of the exporter
+    b) Full name and address of the buyer (consignee)
+    c) Invoice number and date
+    d) Description of goods (including HS code)
+    e) Quantity (with unit of measurement)
+    f) Unit price and total amount in the agreed currency
+    g) Trade terms (Incoterms: FOB, CIF, etc.)
+    h) Country of origin declaration
+6.2 Invoice amounts must match the L/C amount within the tolerance
+    specified (typically +/- 5% for quantity, +/- 10% for amount).
+6.3 Invoices denominated in foreign currency must use the NRB exchange
+    rate on the date of the invoice for customs valuation purposes.
+
+SECTION 7: BILL OF LADING REQUIREMENTS
+---------------------------------------
+7.1 The Bill of Lading (B/L) must be a clean, on-board B/L.
+7.2 The B/L must show the port of loading, port of discharge, and
+    the description of goods matching the invoice and L/C.
+7.3 For landlocked Nepal, multimodal transport documents are common:
+    - ICD Birgunj or ICD Biratnagar to Kolkata/Haldia port (rail/road)
+    - Kolkata/Haldia to destination port (ocean)
+7.4 The B/L date is the date of shipment for L/C compliance purposes.
+
+SECTION 8: PROHIBITED AND RESTRICTED EXPORTS
+---------------------------------------------
+8.1 The following are prohibited for export from Nepal:
+    a) Antiques and archaeological artifacts
+    b) Endangered species and products (CITES)
+    c) Narcotic drugs and psychotropic substances
+    d) Arms and ammunition
+8.2 The following require special licenses:
+    a) Timber and forest products (DFO permit)
+    b) Medicinal herbs (DoF permit)
+    c) Gold and precious metals (NRB permit)
+
+SECTION 9: SANCTIONS AND COMPLIANCE
+------------------------------------
+9.1 Exporters must comply with international sanctions regimes including
+    UNSC, OFAC, and EU sanctions lists.
+9.2 The buyer/consignee must not appear on any denied parties list.
+9.3 Payment must not be routed through sanctioned jurisdictions.
+9.4 False declaration of export value is punishable under Section 47 of
+    the Customs Act with fines up to 100% of the declared value.
+
+SECTION 10: DIGITAL TRADE FACILITATION
+---------------------------------------
+10.1 Nepal Customs has implemented ASYCUDA World for electronic filing
+     of customs declarations.
+10.2 Electronic certificates of origin are accepted under the SAFTA
+     framework.
+10.3 The Trade Information Portal (www.nepaltradeportal.gov.np) provides
+     updated tariff and regulatory information.

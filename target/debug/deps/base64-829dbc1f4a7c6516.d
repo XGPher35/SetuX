@@ -1,0 +1,14 @@
+/home/sk/Desktop/SetuX/target/debug/deps/base64-829dbc1f4a7c6516.d: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/chunked_encoder.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/display.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/read/mod.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/read/decoder.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/tables.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/write/mod.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/write/encoder.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/encode.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/decode.rs
+
+/home/sk/Desktop/SetuX/target/debug/deps/libbase64-829dbc1f4a7c6516.rmeta: /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/lib.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/chunked_encoder.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/display.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/read/mod.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/read/decoder.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/tables.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/write/mod.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/write/encoder.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/encode.rs /home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/decode.rs
+
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/lib.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/chunked_encoder.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/display.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/read/mod.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/read/decoder.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/tables.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/write/mod.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/write/encoder.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/encode.rs:
+/home/sk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.12.3/src/decode.rs:
